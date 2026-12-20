@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كل سنة وإنتِ طيبة يا أسماء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="gift-screen" class="gift-screen">
+    <div class="gift-box" id="gift-box">
+      <div class="gift-lid"></div>
+      <div class="gift-body"></div>
+      <div class="gift-ribbon"></div>
+    </div>
+    <p class="gift-text">افتحي هديتك يا أسماء 🎁</p>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <div id="site" class="site hidden">
+
+    <nav class="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#countdown">العد التنازلي</a>
+      <a href="#memories">ذكرياتك</a>
+      <a href="#quiz">كويز</a>
+      <a href="#songs">الأغاني</a>
+      <a href="#secret">رسالة</a>
+    </nav>
+
+    <header id="home" class="hero">
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon b1"></span><span class="balloon b2"></span>
+        <span class="balloon b3"></span><span class="balloon b4"></span>
+        <span class="balloon b5"></span>
+      </div>
+      <p class="hero-small">🎂 عيد ميلاد سعيد</p>
+      <h1>كل سنة وإنتِ طيبة يا <span class="name">أسماء</span></h1>
+      <p class="hero-text">سنة جديدة مليانة فرحة وضحك وإنجازات. اليوم ده مخصوص ليكي.</p>
+    </header>
+
+    <section id="countdown" class="section">
+      <h2 id="count-title">باقي على اليوم الكبير</h2>
+      <div id="count-box" class="count-box">
+        <div class="count-item"><strong id="days">0</strong><span>يوم</span></div>
+        <div class="count-item"><strong id="hours">0</strong><span>ساعة</span></div>
+        <div class="count-item"><strong id="minutes">0</strong><span>دقيقة</span></div>
+        <div class="count-item"><strong id="seconds">0</strong><span>ثانية</span></div>
+      </div>
+      <div id="party-box" class="party-box hidden">
+        <h3>🎉 كل سنة وإنتِ طيبة يا أسماء 🎉</h3>
+        <p>النهارده يومك إنتِ.</p>
+      </div>
+    </section>
+
+    <section id="memories" class="section">
+      <h2>ذكرياتك يا أسماء</h2>
+      <p class="section-sub">ضيفي صورك واكتبي تحتها اللي تحبيه، وهتفضل محفوظة.</p>
+      <form id="memory-form" class="memory-form">
+        <label class="file-label">
+          📷 اختاري صورة
+          <input type="file" id="photo-input" accept="image/*" hidden>
+        </label>
+        <img id="preview" class="preview hidden" alt="معاينة">
+        <textarea id="caption-input" maxlength="300" placeholder="اكتبي رسالتك تحت الصورة..."></textarea>
+        <button type="submit" id="save-btn">حفظ الذكرى 💛</button>
+        <p id="form-status" class="form-status"></p>
+      </form>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <section id="quiz" class="section">
+      <h2>كويز: قد إيه تعرفي نفسك؟ 🎈</h2>
+      <div id="quiz-box" class="quiz-box"></div>
+    </section>
+
+    <section id="songs" class="section">
+      <h2>أغاني الحفلة 🎵</h2>
+      <div class="player">
+        <p id="song-title" class="song-title">اختاري أغنية</p>
+        <audio id="audio" preload="none"></audio>
+        <div class="player-controls">
+          <button id="prev-btn" aria-label="السابقة">⏮</button>
+          <button id="play-btn" aria-label="تشغيل">▶</button>
+          <button id="next-btn" aria-label="التالية">⏭</button>
+        </div>
+        <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+    </section>
+
+    <section id="secret" class="section">
+      <h2>رسالة مخفية 🔒</h2>
+      <div id="secret-locked" class="secret-card">
+        <p>الرسالة دي هتتفتح الساعة 12 بالليل مع بداية يوم عيد ميلادك.</p>
+        <p id="secret-timer" class="secret-timer"></p>
+      </div>
+      <div id="secret-open" class="secret-card hidden">
+        <p id="secret-text"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>اتعمل بحب 💛 لأسماء</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
